@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sangat Productions | Work Portal</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login" id="login">
+  <div class="login-card">
+    <img src="./Assets/logo.png" class="login-logo" alt="Sangat Logo">
+    <h2>Sangat Productions</h2>
+
+    <select id="loginUser">
+      <option value="">Select User</option>
+      <option value="ceo@sangat.com">CEO</option>
+      <option value="director@sangat.com">Director</option>
+      <option value="manager@sangat.com">Manager</option>
+      <option value="designer@sangat.com">Designer</option>
+      <option value="wordpress@sangat.com">WordPress</option>
+      <option value="editor@sangat.com">Video Editor</option>
+    </select>
+
+    <input type="password" id="password" placeholder="Password">
+    <button class="primary" onclick="login()">Login</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <header class="header">
+    <div class="header__inner">
+      <div class="brand">
+        <img src="./Assets/logo.png" class="logo">
+        <strong>SANGAT PRODUCTIONS</strong>
+      </div>
+      <button class="logout" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <h2 id="panelTitle"></h2>
+      <div id="panelContent"></div>
+    </main>
+  </div>
+</div>
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://owpunmkscpwdwjwpqjrd.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im93cHVubWtzY3B3ZHdqd3BxanJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgyMDYyMjYsImV4cCI6MjA4Mzc4MjIyNn0.FcugEW3KhniuxzsZ4TnNtb6AisqmKu0rfPoRb10dA-s";
+  window.supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+</script>
+
+<script src="./js/script.js"></script>
+</body>
+</html>
