@@ -1,0 +1,215 @@
+/* ================= THEME ================= */
+:root {
+  --bg: #02040a;
+  --fg: #f5f5f7;
+  --muted: #a1a1aa;
+  --border: rgba(255,255,255,0.08);
+  --card: rgba(15,23,42,0.85);
+  --accent: linear-gradient(90deg,#7C3AED,#A855F7);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Montserrat, system-ui, sans-serif;
+  background: radial-gradient(circle at top left,#000,#000 60%);
+  color: var(--fg);
+  min-block-size: 100vh;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ================= LOGIN ================= */
+.login {
+  min-block-size: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  background: var(--card);
+  padding: 36px;
+  border-radius: 24px;
+  inline-size: 100%;
+  max-inline-size: 420px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0,0,0,.6);
+}
+
+.login-logo {
+  inline-size: 90px;
+  margin-block-end: 14px;
+}
+
+select,
+input,
+textarea {
+  inline-size: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(15,23,42,.8);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  margin-block-end: 12px;
+}
+
+button.primary {
+  inline-size: 100%;
+  padding: 12px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ================= HEADER ================= */
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  background: rgba(2,4,10,.95);
+  border-block-end: 1px solid var(--border);
+}
+
+.header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  inline-size: 46px;
+  block-size: 46px;
+  object-fit: contain;
+}
+
+.logout {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+/* ================= APP LAYOUT ================= */
+.app {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-block-size: calc(100vh - 70px);
+}
+
+.sidebar {
+  padding: 20px;
+  border-inline-end: 1px solid var(--border);
+}
+
+.menu-btn {
+  inline-size: 100%;
+  text-align: start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(15,23,42,.7);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  margin-block-end: 10px;
+  cursor: pointer;
+}
+
+.main {
+  padding: 24px;
+}
+
+.panel {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 20px;
+  margin-block-end: 20px;
+}
+
+/* ================= TABLE ================= */
+table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  margin-block-start: 10px;
+}
+
+th,
+td {
+  padding: 10px;
+  border-block-end: 1px solid var(--border);
+  font-size: 14px;
+}
+
+/* ================= EXPORT ================= */
+.export-bar {
+  display: flex;
+  gap: 10px;
+  margin-block-start: 14px;
+}
+
+.export-bar button {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-inline-end: none;
+    border-block-end: 1px solid var(--border);
+  }
+}
+/* ================= DELETE BUTTON ================= */
+
+.delete-btn {
+  padding: 6px 14px;
+  border-radius: 999px;             
+  background: linear-gradient(
+    90deg,
+    #dc2626,
+    #ef4444
+  );                                 
+  border: none;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: linear-gradient(
+    90deg,
+    #b91c1c,
+    #dc2626
+  );
+  transform: scale(1.05);
+}
+
+.delete-btn:active {
+  transform: scale(0.95);
+}
